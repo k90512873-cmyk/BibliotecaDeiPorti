@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>BibliotecaDeiPorti — iOS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search ports library...">
+      <button class="clear-search" id="clearSearch" data-i18n-title="clear" title="Clear">✕</button>
+    </div>
+    <button class="burger-btn" id="openMenuBtn" data-i18n-aria="menu" aria-label="Menu">☰</button>
+  </header>
+
+  <nav class="console-strip" id="consoleStrip"></nav>
+
+  <div class="subbar">
+    <span id="currentFilterLabel"></span>
+    <span id="gamesCount"></span>
+  </div>
+
+  <main class="grid" id="gamesGrid"></main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="drawer" id="sideDrawer">
+    <div class="drawer-header">
+      <div class="brand">
+        <span class="brand-title">BibliotecaDeiPorti</span>
+        <span class="brand-sub">iOS Edition • v1.0.0</span>
+      </div>
+      <button class="icon-close" id="closeMenuBtn" data-i18n-title="closeMenu" title="Close">✕</button>
+    </div>
+
+    <div class="drawer-scroll">
+      <div class="drawer-section-title" data-i18n="platformsTitle">Platforms & Consoles</div>
+      <div class="drawer-consoles" id="drawerConsoles"></div>
+
+      <div class="drawer-section-title" data-i18n="databaseTitle">Database</div>
+      <button class="drawer-item" id="openAddModalBtn" data-i18n="addPort">+ Add port</button>
+      <button class="drawer-item" id="exportJsonBtn" data-i18n="exportJson">↓ Export database (JSON)</button>
+      <label class="drawer-item file-label">
+        <span data-i18n="importJson">↑ Import database (JSON)</span>
+        <input type="file" id="importJsonInput" accept=".json" hidden>
+      </label>
+    </div>
+
+    <div class="drawer-footer">
+      <button class="drawer-item update-btn" id="checkUpdatesBtn" data-i18n="checkUpdates">Check for updates...</button>
+      <button class="drawer-item exit-btn" id="exitAppBtn" data-i18n="exitApp">Exit ×</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="addModal">
+    <div class="modal-box">
+      <h2 data-i18n="modalTitle">New port in library</h2>
+      <input type="text" id="inpTitle" data-i18n-placeholder="inpTitlePlaceholder" placeholder="Game title">
+      <select id="inpPlatform"></select>
+      <div class="row-2">
+        <input type="text" id="inpVersion" data-i18n-placeholder="inpVersionPlaceholder" placeholder="Version (v1.0)">
+        <input type="text" id="inpSize" data-i18n-placeholder="inpSizePlaceholder" placeholder="Size (2.1 GB)">
+      </div>
+      <input type="text" id="inpCover" data-i18n-placeholder="inpCoverPlaceholder" placeholder="Cover URL or path">
+      <input type="text" id="inpLink" data-i18n-placeholder="inpLinkPlaceholder" placeholder="Magnet link, .torrent or URL">
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelAddBtn" data-i18n="cancel">Cancel</button>
+        <button class="btn-primary" id="saveGameBtn" data-i18n="save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
