@@ -1,0 +1,9 @@
+{
+  "appId": "com.bibliotecadeiporti.app",
+  "appName": "BibliotecaDeiPorti",
+  "webDir": "android/www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
