@@ -1,4 +1,4 @@
-const STORAGE_KEY = "biblioteca_dei_porti_android_v1";
+const STORAGE_KEY = "biblioteca_dei_porti_ios_v1";
 const APP_VERSION = "1.0.0";
 
 let games = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...DEFAULT_GAMES];
@@ -196,7 +196,7 @@ document.getElementById("exportJsonBtn").addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "BibliotecaDeiPorti_android.json";
+  a.download = "BibliotecaDeiPorti_ios.json";
   a.click();
   URL.revokeObjectURL(url);
   showToast(t("toastExported"));
